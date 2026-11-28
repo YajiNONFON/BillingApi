@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Clair : tableau de bord blanc et aéré, vert EYA en action principale, graphiques multicolores (vert, bleu, orange, rouge, violet).
+ * Sombre : bleu nuit profond, cartes légèrement relevées, même vert lumineux.
+ * Les couleurs sémantiques (succès, alerte, danger) restent identiques dans les deux thèmes
+ * pour que les statuts se lisent toujours de la même façon.
+ */
+:root {
+  --background: oklch(0.982 0.005 250);
+  --foreground: oklch(0.2 0.045 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.045 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.045 262);
+  --primary: oklch(0.56 0.16 150);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --secondary: oklch(0.965 0.006 250);
+  --secondary-foreground: oklch(0.28 0.04 262);
+  --muted: oklch(0.966 0.006 250);
+  --muted-foreground: oklch(0.5 0.03 255);
+  --accent: oklch(0.95 0.045 155);
+  --accent-foreground: oklch(0.4 0.12 152);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.925 0.008 250);
+  --input: oklch(0.9 0.01 250);
+  --ring: oklch(0.56 0.16 150);
+  --success: oklch(0.54 0.16 150);
+  --warning: oklch(0.76 0.16 65);
+  --info: oklch(0.56 0.19 255);
+  --petrol: oklch(0.55 0.13 235);
+  --chart-1: oklch(0.62 0.17 150);
+  --chart-2: oklch(0.62 0.19 255);
+  --chart-3: oklch(0.78 0.16 65);
+  --chart-4: oklch(0.62 0.22 25);
+  --chart-5: oklch(0.6 0.2 295);
+  --chart-6: oklch(0.76 0.02 255);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.995 0.002 250);
+  --sidebar-foreground: oklch(0.32 0.04 260);
+  --sidebar-primary: oklch(0.56 0.16 150);
+  --sidebar-primary-foreground: oklch(0.99 0.01 150);
+  --sidebar-accent: oklch(0.95 0.045 155);
+  --sidebar-accent-foreground: oklch(0.4 0.12 152);
+  --sidebar-border: oklch(0.925 0.008 250);
+  --sidebar-ring: oklch(0.56 0.16 150);
+  --shadow-card: 0 1px 2px oklch(0.3 0.04 260 / 0.04), 0 2px 8px oklch(0.3 0.04 260 / 0.04);
+  --glow: transparent;
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.16 0.04 265);
+  --foreground: oklch(0.96 0.01 255);
+  --card: oklch(0.205 0.045 265);
+  --card-foreground: oklch(0.96 0.01 255);
+  --popover: oklch(0.225 0.048 265);
+  --popover-foreground: oklch(0.96 0.01 255);
+  --primary: oklch(0.74 0.17 152);
+  --primary-foreground: oklch(0.15 0.04 265);
+  --secondary: oklch(0.26 0.045 265);
+  --secondary-foreground: oklch(0.96 0.01 255);
+  --muted: oklch(0.245 0.042 265);
+  --muted-foreground: oklch(0.72 0.03 258);
+  --accent: oklch(0.3 0.07 165);
+  --accent-foreground: oklch(0.9 0.09 155);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.045 265);
+  --input: oklch(0.33 0.05 265);
+  --ring: oklch(0.74 0.17 152);
+  --success: oklch(0.76 0.16 152);
+  --warning: oklch(0.82 0.15 70);
+  --info: oklch(0.74 0.14 250);
+  --petrol: oklch(0.76 0.11 230);
+  --chart-1: oklch(0.74 0.17 152);
+  --chart-2: oklch(0.72 0.15 250);
+  --chart-3: oklch(0.8 0.15 70);
+  --chart-4: oklch(0.7 0.19 25);
+  --chart-5: oklch(0.72 0.16 295);
+  --chart-6: oklch(0.6 0.03 258);
+  --sidebar: oklch(0.135 0.035 265);
+  --sidebar-foreground: oklch(0.88 0.02 258);
+  --sidebar-primary: oklch(0.74 0.17 152);
+  --sidebar-primary-foreground: oklch(0.15 0.04 265);
+  --sidebar-accent: oklch(0.27 0.07 165);
+  --sidebar-accent-foreground: oklch(0.95 0.06 155);
+  --sidebar-border: oklch(0.25 0.04 265);
+  --sidebar-ring: oklch(0.74 0.17 152);
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 14px 32px -18px oklch(0 0 0 / 0.7);
+  --glow: oklch(0.6 0.15 255 / 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-petrol: var(--petrol);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Évite le rebond/overscroll blanc en mode installé sur iOS */
+    overscroll-behavior-y: none;
+    font-feature-settings: "ss01";
+    /* Halo bleu discret en haut à droite : donne de la profondeur sans bruit visuel. */
+    background-image: radial-gradient(50rem 26rem at 90% -8%, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  /* iOS zoome sur les champs < 16px : on l'empêche sur mobile. */
+  @media (max-width: 767px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+  select, option, optgroup { background-color: var(--popover); color: var(--popover-foreground); }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .mb-safe { margin-bottom: env(safe-area-inset-bottom); }
+  /* Carte standard de l'application : surface, filet fin et ombre douce. */
+  .surface {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-card);
+  }
+  .rule-dashed {
+    background-image: linear-gradient(to right, var(--border) 50%, transparent 0);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    id: "/",
+    name: BRAND.name,
+    short_name: BRAND.shortName,
+    description: BRAND.description,
+    lang: "fr",
+    dir: "ltr",
+    start_url: "/dashboard",
+    scope: "/",
+    display: "standalone",
+    display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
+    orientation: "any",
+    background_color: BRAND.backgroundColor,
+    theme_color: BRAND.themeColor,
+    categories: ["business", "finance", "productivity"],
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: [
+      { name: "Nouvelle facture", short_name: "Facture", url: "/invoices?new=1", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Nouveau devis", short_name: "Devis", url: "/quotes?new=1", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Clients", short_name: "Clients", url: "/clients", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+    ],
+  };
+}

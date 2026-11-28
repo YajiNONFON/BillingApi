@@ -1,0 +1,23 @@
+# Dépendances et builds
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+
+# Variables d'environnement (jamais de secrets dans Git)
+.env
+.env.*
+!.env.example
+
+# Généré
+back/generated/
+front/public/sw.js
+front/public/sw.js.map
+front/public/swe-worker-*.js
+front/public/workbox-*.js
+front/next-env.d.ts
+back/backups/
+
+# Divers
+.DS_Store
+*.log

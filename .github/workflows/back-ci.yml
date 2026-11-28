@@ -1,0 +1,32 @@
+name: Back · CI
+on:
+  push:
+    paths: ["back/**", ".github/workflows/back-ci.yml"]
+  pull_request:
+    paths: ["back/**", ".github/workflows/back-ci.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: back
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: zf, POSTGRES_PASSWORD: zf, POSTGRES_DB: zf }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U zf" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://zf:zf@localhost:5432/zf
+      JWT_SECRET: secret-ci-assez-long-1234567890
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: back/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx prisma migrate deploy
+      - run: npm run test:e2e
